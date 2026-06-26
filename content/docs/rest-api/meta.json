@@ -1,0 +1,5 @@
+{
+  "title": "REST API",
+  "icon": "Webhook",
+  "pages": ["presence", "status-card", "history", "avatar"]
+}

@@ -1,0 +1,81 @@
+---
+title: Presence
+description: Read a monitored user's full presence, or your own via @me.
+---
+
+## Get presence
+
+```http
+GET /v1/users/:user_id
+```
+
+Returns the full presence object for a monitored user (someone who shares a
+server with the bot). Reads are public and unauthenticated by design.
+
+```bash
+curl https://api.zruvix.com/v1/users/94490510688792576
+```
+
+Response (trimmed):
+
+```json
+{
+  "success": true,
+  "data": {
+    "discord_user": { "id": "...", "username": "..." },
+    "discord_status": "online",
+    "active_on_discord_desktop": true,
+    "custom_status": { "text": "building zRuvix", "emoji": { "name": "🌱", "id": null, "animated": false } },
+    "listening_to_spotify": true,
+    "spotify": { "...": "..." },
+    "listening_to_youtube_music": false,
+    "youtube_music": null,
+    "now_playing": { "...": "..." },
+    "activities": ["..."],
+    "banner": "a1b2c3...",
+    "banner_url": "https://cdn.discordapp.com/banners/.../a1b2c3....png?size=1024",
+    "accent_color": 8095231,
+    "member_since": 1438360855000,
+    "kv": { "location": "Tokyo" }
+  }
+}
+```
+
+<Callout type="warn" title="user_not_monitored">
+  If the user isn't monitored you get `404 user_not_monitored`.
+</Callout>
+
+### Response fields
+
+<TypeTable
+  type={{
+    discord_user: { type: 'object', description: 'Discord user object (id, username, avatar, …).' },
+    discord_status: { type: 'string', description: 'online · idle · dnd · offline' },
+    active_on_discord_desktop: { type: 'boolean', description: 'Active on the desktop client.' },
+    custom_status: { type: 'object | null', description: "The user's Discord custom status: { text, emoji } — null when none is set. The raw activity also stays in activities." },
+    listening_to_spotify: { type: 'boolean', description: 'Whether a Spotify activity is present.' },
+    spotify: { type: 'object | null', description: 'Dedicated Spotify object (Lanyard-compatible).' },
+    listening_to_youtube_music: { type: 'boolean', description: 'Whether a YouTube Music activity is present.' },
+    youtube_music: { type: 'object | null', description: 'Dedicated YouTube Music object.' },
+    now_playing: { type: 'object | null', description: 'Source-agnostic normalized music object.' },
+    activities: { type: 'array', description: 'Raw Discord activities.' },
+    banner: { type: 'string | null', description: "Banner hash, or null. Lazily fetched from Discord and cached (may be null on the very first read)." },
+    banner_url: { type: 'string | null', description: 'Ready-to-use CDN URL for the banner (gif for animated banners), or null.' },
+    accent_color: { type: 'number | null', description: "The user's profile accent color as an integer, or null." },
+    member_since: { type: 'number | null', description: 'Discord account creation time (Unix ms), derived from the user-id snowflake.' },
+    kv: { type: 'object', description: 'Your custom key/value data.' },
+  }}
+/>
+
+## Get @me
+
+```http
+GET /v1/users/@me
+```
+
+Returns your own presence, resolved from your [API key](/docs/kv-store#api-keys).
+
+```bash
+curl https://api.zruvix.com/v1/users/@me \
+  -H "Authorization: <your_api_key>"
+```

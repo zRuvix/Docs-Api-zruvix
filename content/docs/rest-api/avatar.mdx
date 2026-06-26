@@ -1,0 +1,19 @@
+---
+title: Avatar quicklink
+description: Proxy a user's Discord avatar by ID and extension.
+---
+
+```http
+GET /:user_id.:ext
+```
+
+Proxies a user's Discord avatar. `ext` is one of `png`, `gif`, `webp`, `jpg`,
+or `jpeg`.
+
+```
+https://api.zruvix.com/94490510688792576.png
+```
+
+```html
+<img src="https://api.zruvix.com/94490510688792576.png" alt="avatar" />
+```

@@ -1,0 +1,50 @@
+---
+title: KV Store
+description: Attach custom realtime key/value data to your profile.
+icon: Database
+---
+
+Attach custom string data to your profile. It appears under `kv` in your
+presence and pushes a realtime update over the [socket](/docs/websocket) on
+change.
+
+## Endpoints
+
+```http
+PUT    /v1/users/:id/kv/:key     # set one key (value = request body)
+PATCH  /v1/users/:id/kv          # merge a JSON object of pairs
+DELETE /v1/users/:id/kv/:key     # delete one key
+```
+
+All KV writes require your `Authorization` header.
+
+```bash
+curl -X PUT https://api.zruvix.com/v1/users/<id>/kv/location \
+  -H "Authorization: <your_api_key>" \
+  -d "Tokyo"
+```
+
+Merge multiple keys at once:
+
+```bash
+curl -X PATCH https://api.zruvix.com/v1/users/<id>/kv \
+  -H "Authorization: <your_api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{ "location": "Tokyo", "mood": "focused" }'
+```
+
+## Limits
+
+- Keys are alphanumeric/underscore, up to **255 chars**.
+- Values up to **30,000 chars**.
+- Up to **512 keys** per user.
+
+## API keys
+
+DM the bot `?apikey` to receive your secret key. Send it in the `Authorization`
+header for KV writes and [`/@me`](/docs/rest-api/presence#get-me).
+
+<Callout type="warn" title="Keep it private">
+  Anyone with your API key can edit your data. Treat it like a password and
+  rotate it via the bot if it leaks.
+</Callout>

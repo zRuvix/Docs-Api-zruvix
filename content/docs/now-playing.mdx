@@ -1,0 +1,41 @@
+---
+title: now_playing & Music
+description: One normalized music object across Spotify and YouTube Music, plus dedicated source fields.
+icon: Music
+---
+
+## now_playing
+
+A single, source-agnostic music object that normalizes whatever the user is
+listening to. It is `null` when nothing is playing.
+
+<TypeTable
+  type={{
+    source: { type: 'string', description: 'spotify or youtube_music' },
+    song: { type: 'string', description: 'Track title.' },
+    artist: { type: 'string', description: 'Artist name.' },
+    album: { type: 'string', description: 'Album name.' },
+    album_art_url: { type: 'string', description: 'Direct image URL.' },
+    track_id: { type: 'string', description: 'Track identifier.' },
+    track_url: { type: 'string', description: 'Link to the track.' },
+    timestamps: { type: 'object', description: 'Start/end in ms.' },
+    duration_ms: { type: 'number', description: 'Total track duration in ms.' },
+  }}
+/>
+
+Compute live progress as `(now - timestamps.start) / duration_ms`.
+
+## Spotify & YouTube Music
+
+Alongside `now_playing`, dedicated fields are provided for each source (matching
+Lanyard for Spotify):
+
+- `listening_to_spotify` (bool) & `spotify` (object | null) — detected by
+  activity id `spotify:1`.
+- `listening_to_youtube_music` (bool) & `youtube_music` (object | null) —
+  detected by activity name `YouTube Music`.
+
+<Callout title="Also in activities">
+  The raw activity also remains in the `activities` array, so each appears both
+  as a dedicated field and as a normal activity.
+</Callout>

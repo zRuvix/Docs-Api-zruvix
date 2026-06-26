@@ -1,0 +1,70 @@
+---
+title: Introduction
+description: Expose your live Discord presence and activities as a REST API and WebSocket, with a realtime key/value store.
+icon: House
+---
+
+zRuvix is a Go service that exposes your live **Discord presence** and
+activities as a **REST API** and **WebSocket gateway**, backed by Redis. It is
+compatible with the [Lanyard](https://github.com/Phineas/lanyard) API shape, so
+existing Lanyard clients work with minimal changes.
+
+<Cards>
+  <Card title="Get presence" href="/docs/rest-api/presence" description="Read any monitored user's full presence over REST." />
+  <Card title="Status card (SVG)" href="/docs/rest-api/status-card" description="A live animated card for your GitHub README." />
+  <Card title="now_playing" href="/docs/now-playing" description="One normalized music object for Spotify & YouTube Music." />
+  <Card title="WebSocket" href="/docs/websocket" description="Subscribe to realtime presence updates." />
+</Cards>
+
+## Base URL
+
+All REST endpoints are served from a single base URL. Throughout these docs the
+examples use:
+
+```
+https://api.zruvix.com
+```
+
+The current release is **v1.4.0**. A machine-readable version + changelog is
+available at [`GET /v1/version`](/docs/changelog).
+
+## How it works
+
+The bot must share at least one Discord server with you to "monitor" your
+presence. Once monitored:
+
+- **Reads are public and unauthenticated** — anyone can fetch your presence,
+  status card, history, and stats.
+- **Writes require an API key** — setting custom [KV data](/docs/kv-store) or
+  reading [`/@me`](/docs/rest-api/presence#get-me) needs your key, which you get
+  by DMing the bot.
+
+## Quick example
+
+```bash
+curl https://api.zruvix.com/v1/users/94490510688792576
+```
+
+```json
+{
+  "success": true,
+  "data": {
+    "discord_user": { "id": "...", "username": "..." },
+    "discord_status": "online",
+    "active_on_discord_desktop": true,
+    "listening_to_spotify": true,
+    "spotify": { "...": "..." },
+    "listening_to_youtube_music": false,
+    "youtube_music": null,
+    "now_playing": { "...": "..." },
+    "activities": ["..."],
+    "kv": { "location": "Tokyo" }
+  }
+}
+```
+
+<Callout title="Not monitored?">
+  If the user does not share a server with the bot you get
+  `404 user_not_monitored`. [Join the Discord](https://discord.gg/WScAm7vNGF) so
+  the bot can see your presence.
+</Callout>

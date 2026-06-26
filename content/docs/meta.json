@@ -1,0 +1,19 @@
+{
+  "title": "Docs",
+  "root": true,
+  "pages": [
+    "index",
+    "---REST API---",
+    "rest-api",
+    "---Music---",
+    "now-playing",
+    "---Data---",
+    "kv-store",
+    "---Realtime---",
+    "websocket",
+    "---Bot---",
+    "bot-commands",
+    "---About---",
+    "changelog"
+  ]
+}
