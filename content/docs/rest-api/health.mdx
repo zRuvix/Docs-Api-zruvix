@@ -1,0 +1,36 @@
+---
+title: Health check
+description: Public endpoint to verify service status.
+---
+
+```http
+GET /v1/health
+```
+
+Returns the current service status including Redis connectivity, Discord gateway
+state, uptime, and number of monitored users.
+
+## Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "status": "ok",
+    "uptime_ms": 3600000,
+    "started_at": 1719388800000,
+    "redis_connected": true,
+    "gateway_connected": true,
+    "monitored_users": 42
+  }
+}
+```
+
+| Field | Description |
+| --- | --- |
+| `status` | Always `"ok"` when the service is responding |
+| `uptime_ms` | Milliseconds since the process started |
+| `started_at` | Unix timestamp (ms) of when the service started |
+| `redis_connected` | Whether Redis is reachable |
+| `gateway_connected` | Whether the Discord gateway WebSocket is connected |
+| `monitored_users` | Number of users currently being tracked |
