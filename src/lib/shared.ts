@@ -7,7 +7,7 @@ export const docsContentRoute = '/llms.mdx/docs';
 export const apiBaseUrl = 'https://api.zruvix.com';
 
 // Discord invite for the bot/community.
-export const discordInvite = 'https://discord.gg/WScAm7vNGF';
+export const discordInvite = 'https://discord.gg/rkJRchDy92';
 
 // GitHub repo info — update `user`/`repo` to your actual repository.
 export const gitConfig = {
